@@ -19,6 +19,9 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'mastodon')
+for (const group of ['connectors','views','widgets','skills']) {
+  assert.deepEqual(manifest[group]?.map(row => row.id), ['mastodon'], group)
+}
 assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
@@ -103,6 +106,7 @@ try {
   assert.equal(unknown, 403)
   assert.equal(forged, 403)
   const model = await change('bind', { binding: { ...binding, dataPurposes: ['display','model'] } }, true)
+  assert.equal(model, 403)
   assert.equal((await catalog()).bindings.length, 0)
   await change('bind', { binding })
   const [connector] = (await catalog()).bindings
@@ -110,24 +114,22 @@ try {
   assert.ok(!connector.connection)
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
   const checks = { incompatible, unknown, forged, model, availability: auth.availability }
-  if (manifest.views || manifest.widgets) {
-    assert.deepEqual(installed.languages, ['en','zh-Hans'])
-    for (const lang of installed.languages) {
-      const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
-      for (const group of ['connectors','views','widgets','skills']) {
-        for (const item of manifest[group] ?? []) {
-          const key = group.slice(0,-1) + '.' + item.id + '.name'
-          assert.equal(installed.locales[lang][key], names[key])
-        }
+  const revoked = []
+  assert.deepEqual(installed.languages, ['en','zh-Hans'])
+  for (const lang of installed.languages) {
+    const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
+    for (const group of ['connectors','views','widgets','skills']) {
+      for (const item of manifest[group]) {
+        const key = group.slice(0,-1) + '.' + item.id + '.name'
+        assert.equal(installed.locales[lang][key], names[key])
       }
-      const hint = installed.locales[lang]['connector.mastodon.resourceHint']
-      assert.equal(hint, names['connector.mastodon.resourceHint'])
-      assert.match(hint, /mastodon\./)
     }
+    const hint = installed.locales[lang]['connector.mastodon.resourceHint']
+    assert.equal(hint, names['connector.mastodon.resourceHint'])
+    assert.match(hint, /mastodon\./)
   }
   for (const kind of ['view','widget']) {
-    const item = manifest[kind + 's']?.[0]
-    if (!item) continue
+    const item = manifest[kind + 's'][0]
     const page = JSON.parse(readFileSync(new URL('../component/' + item.entry, import.meta.url)))
     await change('bind', { binding: { area, installation, kind, entry, enabled: true, connector: connector.id } })
     const active = await catalog()
@@ -137,20 +139,33 @@ try {
     const denied = await api('invoke', { ...scope, operation:'home', source:'home', input:{resource},
       ...(kind === 'widget' ? {readOnly:true} : {}), requestID:randomUUID(), timeZone:'UTC', locale:'en' }, true)
     await change('remove', { binding: bound.id })
-    checks[kind] = { unconnected: denied, removed: await api('page',scope,true) }
+    const removed = await api('page', scope, true)
+    assert.equal(denied, 403)
+    assert.equal(removed, 403)
+    revoked.push(scope)
+    checks[kind] = { unconnected: denied, removed }
   }
   await change('remove', { binding: connector.id })
-  if (manifest.skills) {
-    await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
-    assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
-    checks.draftWithoutConnection = true
-  }
+  await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  checks.draftWithoutConnection = true
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
   assert.equal(final.installations.length, 0)
   assert.equal(final.bindings.length, 0)
-  console.log({ id: entry, ...checks, uninstalled: true })
+  // A clean reinstall must not resurrect either page or any account grants.
+  const fresh = await change('install', { zip: install.zip })
+  checkInstallation(await catalog(), hostRequirements, fresh.installation, fresh.generation)
+  assert.notEqual(fresh.generation, generation)
+  const freshMembership = { ...membership, installation: fresh.installation, generation: fresh.generation }
+  await change('join', freshMembership)
+  assert.deepEqual((await catalog()).bindings, [])
+  for (const scope of revoked) assert.equal(await api('page', scope, true), 403)
+  await change('leave', freshMembership)
+  await change('uninstall', { installation: fresh.installation })
+  assert.equal((await catalog()).installations.length, 0)
+  console.log({ id: entry, ...checks, revokedAfterReinstall: revoked.length, uninstalled: true })
 } finally {
   if (child.exitCode === null && child.signalCode === null && child.pid) {
     child.kill('SIGTERM')
