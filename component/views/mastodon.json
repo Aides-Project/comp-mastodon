@@ -1,0 +1,275 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.mastodon.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "author": "",
+    "query": "",
+    "page": "1",
+    "id": "",
+    "version": "",
+    "body": "",
+    "visibility": "",
+    "language": "",
+    "warning": "",
+    "authorship": "",
+    "mentions": "",
+    "review": ""
+  },
+  "actions": [
+    {
+      "id": "home",
+      "operation": "home",
+      "name": "@l10n:page.action.home",
+      "input": {
+        "resource": "$state.resource",
+        "author": "$state.author",
+        "query": "$state.query",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "bookmarks",
+      "operation": "bookmarks",
+      "name": "@l10n:page.action.bookmarks",
+      "input": {
+        "resource": "$state.resource",
+        "author": "$state.author",
+        "query": "$state.query",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:page.action.detail",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "bookmark",
+      "operation": "bookmark",
+      "name": "@l10n:page.action.bookmark",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "author": "$state.author",
+        "version": "$state.version"
+      }
+    },
+    {
+      "id": "unbookmark",
+      "operation": "unbookmark",
+      "name": "@l10n:page.action.unbookmark",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "author": "$state.author",
+        "version": "$state.version"
+      }
+    },
+    {
+      "id": "preview",
+      "operation": "preview",
+      "name": "@l10n:page.action.preview",
+      "input": {
+        "resource": "$state.resource",
+        "body": "$state.body",
+        "visibility": "$state.visibility",
+        "language": "$state.language",
+        "warning": "$state.warning",
+        "authorship": "$state.authorship"
+      }
+    },
+    {
+      "id": "post",
+      "operation": "post",
+      "name": "@l10n:page.action.post",
+      "input": {
+        "resource": "$state.resource",
+        "body": "$state.body",
+        "visibility": "$state.visibility",
+        "language": "$state.language",
+        "warning": "$state.warning",
+        "authorship": "$state.authorship",
+        "mentions": "$state.mentions",
+        "review": "$state.review"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:page.help.account"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.help.draft"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.help.receipt"
+    },
+    {
+      "type": "result",
+      "action": "home",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.home",
+      "fields": [
+        "author",
+        "warning",
+        "visibility",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "author": {
+          "label": "@l10n:page.column.author"
+        },
+        "warning": {
+          "label": "@l10n:page.column.warning"
+        },
+        "visibility": {
+          "label": "@l10n:page.column.visibility"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "bookmarks",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.bookmarks",
+      "fields": [
+        "author",
+        "warning",
+        "visibility",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "author": {
+          "label": "@l10n:page.column.author"
+        },
+        "warning": {
+          "label": "@l10n:page.column.warning"
+        },
+        "visibility": {
+          "label": "@l10n:page.column.visibility"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.detail",
+      "fields": [
+        "author",
+        "warning",
+        "visibility",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "author": {
+          "label": "@l10n:page.column.author"
+        },
+        "warning": {
+          "label": "@l10n:page.column.warning"
+        },
+        "visibility": {
+          "label": "@l10n:page.column.visibility"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "bookmark",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.bookmark",
+      "fields": [
+        "bookmarked"
+      ],
+      "columns": {
+        "bookmarked": {
+          "label": "@l10n:page.column.bookmarked"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "unbookmark",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.unbookmark",
+      "fields": [
+        "bookmarked"
+      ],
+      "columns": {
+        "bookmarked": {
+          "label": "@l10n:page.column.bookmarked"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "preview",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.preview",
+      "fields": [
+        "title"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "post",
+      "itemsKey": "items",
+      "title": "@l10n:page.result.post",
+      "fields": [
+        "visibility",
+        "readback"
+      ],
+      "columns": {
+        "visibility": {
+          "label": "@l10n:page.column.visibility"
+        },
+        "readback": {
+          "label": "@l10n:page.column.readback"
+        }
+      }
+    }
+  ]
+}

@@ -24,5 +24,15 @@
     "动态",
     "收藏",
     "发帖"
+  ],
+  "views": [
+    {
+      "id": "mastodon",
+      "name": "Mastodon timeline and posts",
+      "entry": "views/mastodon.json",
+      "requires": [
+        "connector:mastodon"
+      ]
+    }
   ]
 }
