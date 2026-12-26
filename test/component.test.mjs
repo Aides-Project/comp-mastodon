@@ -102,3 +102,18 @@ test('Synthetic responses distinguish removed, incomplete and unknown data from 
     assert.equal(x.output.items[0].visibility, draftInput.visibility)
   }
 })
+
+test('Native previews carry the federated author and exact editable strings, including an empty warning', () => {
+  const previews = cases.filter(x => x.operation === 'preview' && x.expect === 'accept' && x.output)
+  assert.deepEqual(new Set(previews.map(x => x.input.authorship)), new Set(['self','assisted']))
+  for (const {input, output} of previews) {
+    const [item] = output.items
+    assert.equal(item.id, 'preview')
+    assert.ok(item.author.endsWith('@' + output.instance))
+    assert.equal(item.title, item.author)
+    for (const key of ['body', 'language', 'visibility', 'warning']) assert.equal(item[key], input[key])
+    assert.ok(item.count > 0 && item.count <= item.limit)
+    if (input.authorship === 'assisted') assert.match(input.body, /(?:^|\s)#AI(?:\s|$)/)
+    if (input.visibility === 'direct') assert.notEqual(item.mentions, 'none')
+  }
+})

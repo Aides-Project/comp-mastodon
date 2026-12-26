@@ -392,7 +392,8 @@
       "body": "News & views",
       "visibility": "private",
       "language": "en",
-      "authorship": "self"
+      "authorship": "self",
+      "warning": ""
     },
     "caller": "view",
     "expect": "accept",
@@ -405,8 +406,8 @@
       "items": [
         {
           "id": "preview",
-          "title": "@kai",
-          "author": "@kai",
+          "title": "@kai@posts.example.org",
+          "author": "@kai@posts.example.org",
           "body": "News & views",
           "visibility": "private",
           "language": "en",
@@ -986,7 +987,8 @@
       "language": "en",
       "authorship": "self",
       "mentions": "none",
-      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "warning": ""
     },
     "caller": "view",
     "expect": "accept",
@@ -999,7 +1001,7 @@
       "items": [
         {
           "id": "856",
-          "title": "@kai",
+          "title": "@kai@posts.example.org",
           "link": "https://posts.example.org/@kai/856",
           "visibility": "private",
           "readback": "verified"
@@ -1407,7 +1409,8 @@
       "language": "en",
       "authorship": "self",
       "mentions": "none",
-      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "warning": ""
     },
     "caller": "view",
     "expect": "accept",
@@ -1420,7 +1423,7 @@
       "items": [
         {
           "id": "856",
-          "title": "@kai",
+          "title": "@kai@posts.example.org",
           "link": "https://posts.example.org/@kai/856",
           "visibility": "private",
           "readback": "notAuthorized"
@@ -1438,7 +1441,8 @@
       "language": "en",
       "authorship": "self",
       "mentions": "none",
-      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "warning": ""
     },
     "caller": "view",
     "expect": "accept",
@@ -1451,7 +1455,7 @@
       "items": [
         {
           "id": "856",
-          "title": "@kai",
+          "title": "@kai@posts.example.org",
           "link": "https://posts.example.org/@kai/856",
           "visibility": "private",
           "readback": "unavailable"
@@ -1722,8 +1726,8 @@
       "items": [
         {
           "id": "preview",
-          "title": "@kai",
-          "author": "@kai",
+          "title": "@kai@posts.example.org",
+          "author": "@kai@posts.example.org",
           "body": "周末一起散步吗？ @lin #AI",
           "visibility": "direct",
           "language": "zh",
@@ -1761,7 +1765,7 @@
       "items": [
         {
           "id": "856",
-          "title": "@kai",
+          "title": "@kai@posts.example.org",
           "link": "https://posts.example.org/@kai/856",
           "visibility": "direct",
           "readback": "verified"
