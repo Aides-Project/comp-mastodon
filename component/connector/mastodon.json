@@ -1,0 +1,1374 @@
+{
+  "connections": [
+    {
+      "id": "mastodon",
+      "origin": "https://mastodon.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "home",
+      "name": "Read home timeline",
+      "aliases": [
+        "查看首页动态"
+      ],
+      "description": "Filter one loaded page by author or visible text. Open the original intentionally to reveal sensitive content.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 320
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "sensitive": {
+                  "type": "boolean"
+                },
+                "bookmarked": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "link",
+                "visibility",
+                "language",
+                "warning",
+                "body",
+                "updated",
+                "sensitive",
+                "bookmarked",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    },
+    {
+      "id": "bookmarks",
+      "name": "Read my bookmarks",
+      "aliases": [
+        "查看本人收藏"
+      ],
+      "description": "Read one page of your private bookmarks. Filters apply to the loaded page only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 320
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "sensitive": {
+                  "type": "boolean"
+                },
+                "bookmarked": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "link",
+                "visibility",
+                "language",
+                "warning",
+                "body",
+                "updated",
+                "sensitive",
+                "bookmarked",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Reveal original post",
+      "aliases": [
+        "显示原帖"
+      ],
+      "description": "Show the original text, including sensitive or warned content, using the current account.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "sensitive": {
+                  "type": "boolean"
+                },
+                "bookmarked": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "link",
+                "visibility",
+                "language",
+                "warning",
+                "body",
+                "updated",
+                "sensitive",
+                "bookmarked",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Preview a post",
+      "aliases": [
+        "预览发帖"
+      ],
+      "description": "Check audience, mentions, content warning, language, site rules and rights. No text is submitted. Mark assisted writing with #AI.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "unlisted",
+              "private",
+              "direct"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "authorship": {
+            "type": "string",
+            "enum": [
+              "self",
+              "assisted"
+            ]
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "body",
+          "visibility",
+          "language",
+          "authorship"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "mentions": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 11000
+                },
+                "review": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rules": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "body",
+                "visibility",
+                "language",
+                "warning",
+                "mentions",
+                "review",
+                "limit",
+                "count",
+                "rules"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    },
+    {
+      "id": "bookmark",
+      "name": "Save a bookmark",
+      "aliases": [
+        "加入收藏"
+      ],
+      "description": "Change a private bookmark after confirming the selected post and its latest version.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 320
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "author",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "sensitive": {
+                  "type": "boolean"
+                },
+                "bookmarked": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "link",
+                "visibility",
+                "language",
+                "warning",
+                "body",
+                "updated",
+                "sensitive",
+                "bookmarked",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    },
+    {
+      "id": "unbookmark",
+      "name": "Remove a bookmark",
+      "aliases": [
+        "取消收藏"
+      ],
+      "description": "Change a private bookmark after confirming the selected post and its latest version.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 320
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "author",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "sensitive": {
+                  "type": "boolean"
+                },
+                "bookmarked": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "link",
+                "visibility",
+                "language",
+                "warning",
+                "body",
+                "updated",
+                "sensitive",
+                "bookmarked",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    },
+    {
+      "id": "post",
+      "name": "Publish now",
+      "aliases": [
+        "立即发帖"
+      ],
+      "description": "Publish the exact reviewed draft. Mentions may notify users. Verify the original on your site if the result is unknown. Never retry automatically.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "unlisted",
+              "private",
+              "direct"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "authorship": {
+            "type": "string",
+            "enum": [
+              "self",
+              "assisted"
+            ]
+          },
+          "mentions": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 11000
+          },
+          "review": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "body",
+          "visibility",
+          "language",
+          "authorship",
+          "mentions",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited",
+              "removed"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 290,
+            "format": "resource"
+          },
+          "instance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private",
+                    "direct"
+                  ]
+                },
+                "readback": {
+                  "type": "string",
+                  "enum": [
+                    "verified",
+                    "notAuthorized",
+                    "unavailable"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "link",
+                "visibility",
+                "readback"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "instance",
+          "account",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "mastodon",
+      "resources": [
+        "resource"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "mastodon"
+        }
+      }
+    }
+  ]
+}

@@ -1,16 +1,66 @@
 {
   "schemaVersion": 1,
   "id": "mastodon",
-  "name": "mastodon",
+  "name": "Mastodon",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Read Mastodon timelines and prepare posts on your chosen server.",
+  "minAidesVersion": "0.8.3",
+  "description": "Read your Mastodon timeline, manage bookmarks and review posts before publishing.",
   "license": "MIT",
+  "connectors": [
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "entry": "connector/mastodon.json"
+    }
+  ],
+  "keywords": [
+    "Mastodon",
+    "Fediverse",
+    "timeline",
+    "bookmarks",
+    "post",
+    "长毛象",
+    "联邦宇宙",
+    "动态",
+    "收藏",
+    "发帖"
+  ],
+  "views": [
+    {
+      "id": "mastodon",
+      "name": "Mastodon timeline and posts",
+      "entry": "views/mastodon.json",
+      "requires": [
+        "connector:mastodon"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "mastodon",
+      "name": "Mastodon bookmarks and drafts",
+      "entry": "widgets/mastodon.json",
+      "requires": [
+        "connector:mastodon"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "mastodon",
+      "name": "Draft a followers-only Mastodon post",
+      "description": "Turn your own selected text into a draft in chat. No Mastodon connection or publishing access needed.",
+      "entry": "skills/mastodon/SKILL.md",
+      "aliases": [
+        "Mastodon draft",
+        "Followers-only draft",
+        "长毛象拟帖",
+        "仅关注者可见的草稿"
+      ],
+      "examples": [
+        "Turn my own text into a followers-only Mastodon post.",
+        "把这段自写文字拟成仅关注者可见的帖文"
+      ]
     }
   ]
 }

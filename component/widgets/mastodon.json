@@ -1,0 +1,12 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.mastodon.name",
+  "target": "mastodon",
+  "accessibility": "@l10n:tile.access",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.bookmarks" },
+    { "type": "text", "text": "@l10n:tile.drafts" }
+  ]
+}
