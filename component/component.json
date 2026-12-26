@@ -44,5 +44,23 @@
         "connector:mastodon"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "mastodon",
+      "name": "Draft a followers-only Mastodon post",
+      "description": "Turn your own selected text into a draft in chat. No Mastodon connection or publishing access needed.",
+      "entry": "skills/mastodon/SKILL.md",
+      "aliases": [
+        "Mastodon draft",
+        "Followers-only draft",
+        "长毛象拟帖",
+        "仅关注者可见的草稿"
+      ],
+      "examples": [
+        "Turn my own text into a followers-only Mastodon post.",
+        "把这段自写文字拟成仅关注者可见的帖文"
+      ]
+    }
   ]
 }

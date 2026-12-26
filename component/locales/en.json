@@ -43,5 +43,7 @@
   "tile.empty": "Open Bookmarks in the Mastodon view to check them on this device.",
   "tile.error": "In Area Settings, check the Mastodon connection and enable the view for the same account.",
   "tile.bookmarks": "Open the Mastodon view and select Bookmarks to refresh them.",
-  "tile.drafts": "Open the editor on the device where you saved your draft to resume it."
+  "tile.drafts": "Open the editor on the device where you saved your draft to resume it.",
+  "skill.mastodon.name": "Draft a followers-only Mastodon post",
+  "skill.mastodon.description": "Turn your own selected text into a draft in chat. No Mastodon connection or publishing access needed."
 }
