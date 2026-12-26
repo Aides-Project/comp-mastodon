@@ -60,7 +60,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本。将 AIDES_COMPONENT_CLI 指向[工作流锁定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)的 cli/index.mts 绝对路径，再用支持 serviceGroups 的候选工具重跑。获准且可公开获取兼容工具后再更改工作流锁定版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行验证。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" validate
@@ -74,7 +74,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/mastodon-1.0.0.zip dist/mastodon-1.0.0.zip.sha256
 ~~~
 
-使用兼容的候选工具，将 AIDES_DEBUG_SERVER 指向匹配的调试版 AidesServer 绝对路径，然后执行离线验收。
+将 AIDES_DEBUG_SERVER 指向匹配的调试版 AidesServer 绝对路径，然后执行离线验收。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/mastodon-1.0.0.zip
