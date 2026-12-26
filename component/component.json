@@ -1,16 +1,28 @@
 {
   "schemaVersion": 1,
   "id": "mastodon",
-  "name": "mastodon",
+  "name": "Mastodon",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Read Mastodon timelines and prepare posts on your chosen server.",
+  "minAidesVersion": "0.8.3",
+  "description": "Read your Mastodon timeline, manage bookmarks and review posts before publishing.",
   "license": "MIT",
-  "skills": [
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "mastodon",
+      "name": "Mastodon",
+      "entry": "connector/mastodon.json"
     }
+  ],
+  "keywords": [
+    "Mastodon",
+    "Fediverse",
+    "timeline",
+    "bookmarks",
+    "post",
+    "长毛象",
+    "联邦宇宙",
+    "动态",
+    "收藏",
+    "发帖"
   ]
 }
