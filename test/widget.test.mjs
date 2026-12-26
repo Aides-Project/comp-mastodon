@@ -32,3 +32,30 @@ test('Changing a valid View request to a Widget request denies every operation',
     assert.deepEqual(approved, { ...row, caller: 'view', expect: 'accept' })
   }
 })
+
+test('The installed widget opens only the matching view and keeps all guidance bilingual', async () => {
+  const read = async path => (await import('../component/' + path, { with: { type: 'json' } })).default
+  const manifest = await read('component.json')
+  const en = await read('locales/en.json')
+  const zh = await read('locales/zh-Hans.json')
+  const [tile] = manifest.widgets
+  assert.equal(manifest.widgets.length, 1)
+  assert.equal(tile.id, widget.target)
+  assert.equal(tile.entry, 'widgets/mastodon.json')
+  assert.equal(tile.name, en['widget.mastodon.name'])
+  assert.deepEqual(tile.requires, ['connector:mastodon'])
+  const view = manifest.views.find(entry => entry.id === widget.target)
+  assert.deepEqual(view.requires, tile.requires)
+  assert.equal((await read(view.entry)).dataSources?.length ?? 0, 0)
+
+  const labels = [widget.title, widget.accessibility, widget.emptyState, widget.errorState,
+    ...widget.layout.map(node => node.text)]
+  assert.equal(new Set(labels).size, labels.length)
+  for (const token of labels) {
+    assert.match(token, /^@l10n:(widget\.mastodon\.name|tile\.[a-z]+)$/)
+    const key = token.slice('@l10n:'.length)
+    assert.match(en[key], /[a-z]/)
+    assert.match(zh[key], /\p{Script=Han}/u)
+    for (const text of [en[key], zh[key]]) assert.doesNotMatch(text, /[{}$]|https?:|@l10n:/)
+  }
+})
