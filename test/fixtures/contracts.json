@@ -1,0 +1,2009 @@
+[
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "warning": ""
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "preview",
+          "title": "@kai@posts.example.org",
+          "author": "@kai@posts.example.org",
+          "body": "News & views",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "mentions": "none",
+          "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+          "limit": 500,
+          "count": 12,
+          "rules": "Be civil."
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "preview",
+          "title": "@kai",
+          "author": "@kai",
+          "body": "News & views",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "mentions": "none",
+          "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+          "limit": 500,
+          "count": 12,
+          "rules": "Be civil."
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "default",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en-us",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "automatic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "warning": ""
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai@posts.example.org",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "verified"
+        }
+      ],
+      "extraSecret": "no"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "url": "https://other.example/"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "default",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en-us",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "automatic",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "partial",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [],
+      "retryAfter": 30
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "removed",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "page": "2",
+      "query": "No match"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [],
+      "next": "3"
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "Story ending",
+          "body": "",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": true,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "Story ending",
+          "body": "",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": true,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "warning": ""
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai@posts.example.org",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "notAuthorized"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+      "warning": ""
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai@posts.example.org",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "unavailable"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "home",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmarks",
+    "input": {
+      "resource": "mastodon.posts.example.org.101"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "preview",
+          "title": "@kai",
+          "author": "@kai",
+          "body": "News & views",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "mentions": "none",
+          "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+          "limit": 500,
+          "count": 12,
+          "rules": "Be civil.",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "verified",
+          "token": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "周末一起散步吗？ @lin #AI",
+      "visibility": "direct",
+      "language": "zh",
+      "authorship": "assisted",
+      "warning": "周末安排"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "preview",
+          "title": "@kai@posts.example.org",
+          "author": "@kai@posts.example.org",
+          "body": "周末一起散步吗？ @lin #AI",
+          "visibility": "direct",
+          "language": "zh",
+          "warning": "周末安排",
+          "mentions": "@lin",
+          "review": "958DFF23-074F-4B13-9F68-0D842114BEF0",
+          "limit": 500,
+          "count": 21,
+          "rules": "Be civil."
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "周末一起散步吗？ @lin #AI",
+      "visibility": "direct",
+      "language": "zh",
+      "authorship": "assisted",
+      "mentions": "@lin",
+      "review": "958DFF23-074F-4B13-9F68-0D842114BEF0",
+      "warning": "周末安排"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai@posts.example.org",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "direct",
+          "readback": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "detail",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "preview",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "preview",
+          "title": "@kai",
+          "author": "@kai",
+          "body": "News & views",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "mentions": "none",
+          "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+          "limit": 500,
+          "count": 12,
+          "rules": "Be civil."
+        },
+        {
+          "id": "preview",
+          "title": "@kai",
+          "author": "@kai",
+          "body": "News & views",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "mentions": "none",
+          "review": "7277C539-79E3-4B14-AD87-396DC573E319",
+          "limit": 500,
+          "count": 12,
+          "rules": "Be civil."
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "bookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": true,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "unbookmark",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "id": "856",
+      "author": "@kai",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "id": "856",
+          "title": "@kai",
+          "author": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "language": "en",
+          "warning": "",
+          "body": "News & views",
+          "updated": "2026-12-21T12:00:00.000Z",
+          "sensitive": false,
+          "bookmarked": false,
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "mastodon",
+    "operation": "post",
+    "input": {
+      "resource": "mastodon.posts.example.org.101",
+      "body": "News & views",
+      "visibility": "private",
+      "language": "en",
+      "authorship": "self",
+      "mentions": "none",
+      "review": "7277C539-79E3-4B14-AD87-396DC573E319"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "mastodon.posts.example.org.101",
+      "instance": "posts.example.org",
+      "account": "posts.example.org:101",
+      "asOf": "2026-12-26T11:00:00Z",
+      "items": [
+        {
+          "id": "856",
+          "title": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "verified"
+        },
+        {
+          "id": "856",
+          "title": "@kai",
+          "link": "https://posts.example.org/@kai/856",
+          "visibility": "private",
+          "readback": "verified"
+        }
+      ]
+    }
+  }
+]
