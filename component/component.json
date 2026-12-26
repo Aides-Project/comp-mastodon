@@ -34,5 +34,15 @@
         "connector:mastodon"
       ]
     }
+  ],
+  "widgets": [
+    {
+      "id": "mastodon",
+      "name": "Mastodon bookmarks and drafts",
+      "entry": "widgets/mastodon.json",
+      "requires": [
+        "connector:mastodon"
+      ]
+    }
   ]
 }

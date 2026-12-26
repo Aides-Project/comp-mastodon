@@ -37,5 +37,11 @@
   "page.column.link": "原帖",
   "page.column.bookmarked": "是否已收藏",
   "page.column.title": "发帖账号",
-  "page.column.readback": "帖子回读结果"
+  "page.column.readback": "帖子回读结果",
+  "widget.mastodon.name": "Mastodon 收藏与草稿",
+  "tile.access": "本机收藏刷新状态和待发草稿数。打开 Mastodon 页面查看详情。",
+  "tile.empty": "请打开 Mastodon 页面中的收藏，在本机查看最新状态。",
+  "tile.error": "请在领域设置中检查 Mastodon 连接，并为同一账号启用对应页面。",
+  "tile.bookmarks": "请打开 Mastodon 页面，选择「收藏」进行刷新。",
+  "tile.drafts": "请在保存草稿的设备上打开编辑器，恢复草稿。"
 }
