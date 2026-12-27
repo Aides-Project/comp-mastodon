@@ -5,7 +5,7 @@ import { test } from 'node:test'
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url)))
 const manifest = read('../component/component.json')
 const view = read('../component/views/mastodon.json')
-const { operations } = read('../component/connector/mastodon.json')
+const { operations } = read('../component/connectors/mastodon.json')
 const samples = read('./fixtures/contracts.json').filter(x =>
   x.expect === 'accept' && x.caller === 'view' && x.output?.items.length)
 const actions = Object.fromEntries(view.actions.map(x => [x.id, x]))

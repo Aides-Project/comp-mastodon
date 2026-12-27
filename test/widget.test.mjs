@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import widget from '../component/widgets/mastodon.json' with { type: 'json' }
-import connector from '../component/connector/mastodon.json' with { type: 'json' }
+import connector from '../component/connectors/mastodon.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 // The host draws the local status. A generic renderer must only show instructions,

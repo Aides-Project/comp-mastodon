@@ -38,7 +38,7 @@ If you can read bookmarks but cannot open a post, check timeline access. A remov
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4 and the reviewed Mastodon adapter on the workspace host and client. Both must support service v1, ecosystemServices v2 and serviceGroups v1. An unsigned local archive can test layout and installation. Connecting requires an approved official package.
+Use Aides 0.8.6 or later with presentation 4 and the reviewed Mastodon adapter on the workspace host and client. Both must support service v1, ecosystemServices v2 and serviceGroups v1. An unsigned local archive can test layout and installation. Connecting requires an approved official package.
 
 Use an account on a compatible Mastodon 4.3+ instance with [application registration](https://docs.joinmastodon.org/methods/apps/) and [OAuth discovery and PKCE S256](https://docs.joinmastodon.org/methods/oauth/). Aides checks the exact instance domain and same-origin endpoints before registering a client for the connection. If discovery, requested scopes or registration are unavailable, contact the instance administrator. Account eligibility, costs, server limits and posting policies depend on the instance.
 

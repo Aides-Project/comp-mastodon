@@ -4,7 +4,7 @@ import { test } from 'node:test'
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)))
 const manifest = read('../component/component.json')
-const connector = read('../component/connector/mastodon.json')
+const connector = read('../component/connectors/mastodon.json')
 const cases = read('./fixtures/contracts.json')
 const ops = Object.fromEntries(connector.operations.map(op => [op.id, op]))
 const filters = ['resource', 'author', 'query', 'page']
@@ -19,10 +19,10 @@ const contract = {
 
 test('A single account-bound profile exposes only seven explicit native operations', () => {
   assert.equal(manifest.schemaVersion, 1)
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.equal(manifest.id, 'mastodon')
   assert.equal(manifest.version, '1.0.0')
-  assert.deepEqual(manifest.connectors, [{id: 'mastodon', name: 'Mastodon', entry: 'connector/mastodon.json'}])
+  assert.deepEqual(manifest.connectors, [{id: 'mastodon', name: 'Mastodon', entry: 'connectors/mastodon.json'}])
   assert.deepEqual(Object.keys(connector).sort(), ['connections', 'operations', 'resources'])
   assert.deepEqual(connector.connections, [{id: 'mastodon', origin: 'https://mastodon.invalid'}])
   assert.deepEqual(connector.resources, [{id: 'resource', type: 'resource'}])

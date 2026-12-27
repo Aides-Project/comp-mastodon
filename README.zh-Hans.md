@@ -38,7 +38,7 @@
 
 ## 使用条件 {#requirements}
 
-使用 Aides 0.8.3 或之后版本。工作区主机和客户端都要支持 presentation 4、已审核的 Mastodon 适配器、service v1、ecosystemServices v2 和 serviceGroups v1。未签名的本地包可用于界面和安装测试，登录必须使用获准的官方包。
+使用 Aides 0.8.6 或之后版本。工作区主机和客户端都要支持 presentation 4、已审核的 Mastodon 适配器、service v1、ecosystemServices v2 和 serviceGroups v1。未签名的本地包可用于界面和安装测试，登录必须使用获准的官方包。
 
 需要兼容 Mastodon 4.3 及以上版本的实例和本人账户。实例须支持[应用注册](https://docs.joinmastodon.org/methods/apps/)和 [OAuth 发现与 PKCE S256](https://docs.joinmastodon.org/methods/oauth/)。Aides 在为当前连接注册应用前，先核验实例域名与同源端点。若无法发现服务、缺少所选权限或禁止注册，请联系实例管理员。账户资格、费用、用量限制及发布规则均以实例要求为准。
 
