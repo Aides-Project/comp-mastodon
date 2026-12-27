@@ -14,7 +14,9 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const {
+  manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement
+} = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -148,6 +150,13 @@ try {
     const { widgetPresentation, ...livePage } = page
     if (kind === 'widget') {
       assert.deepEqual(installed.widgetTemplates[entry], { size: page.size, widgetPresentation })
+      const placement = planWidgetPlacement(active, bound, randomUUID().toUpperCase())
+      if (placement) {
+        checks.hiddenPage = await api('page', scope, true)
+        assert.equal(checks.hiddenPage, 403)
+        const receipt = await api('widgetLayout', placement)
+        checkWidgetPlacement(await catalog(), placement, receipt)
+      }
     }
     assert.deepEqual((await api('page', scope)).page, livePage)
     const denied = await api('invoke', { ...scope, operation:'home', source:'home', input:{resource},
