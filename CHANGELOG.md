@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview three widget sizes offline with a sample bookmark check time and local draft count. Opening the preview reads no posts or drafts.
+
+### Upgrade
+
+- Use Aides 0.8.6 or later on the host and client. The new widget format and connector directory require no additional Mastodon permissions.
+
 ## 1.0.0
 
 ### Added

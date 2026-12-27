@@ -15,6 +15,8 @@
 
 当前领域和账号可在本机保存一份自写草稿，在面板中恢复或删除。恢复只会填入内容，仍需重新预览并确认发送。若钥匙串已锁定，请解锁并在离开页面前核实草稿。草稿不会同步到其他设备。
 
+在「编辑小组件」中选择小、中、大三种尺寸。小号预览显示示例收藏检查时间，中号和大号还显示示例草稿数。预览可离线使用，不读取账号或草稿。新添加的小组件默认为中号。
+
 在 Mastodon 页面所在的领域添加 **Mastodon 收藏与草稿**，选用同一连接。打开页面，选择「收藏」进行刷新。小组件会在当前会话中显示本机最近一次检查的结果和本地时间，最长保留 24 小时。修改收藏后，请返回页面重新查看。若显示未授权，请核对收藏读取权限及所选账号。
 
 在编辑器中保存自己的草稿。小组件只统计该账号和页面在本机保存的一份草稿。若暂时无法获取数量，请勿据此判断草稿是否存在。可在同一设备上打开编辑器恢复草稿。小组件不会加载帖子、显示草稿正文或发送内容。
@@ -38,7 +40,7 @@
 
 ## 使用条件 {#requirements}
 
-使用 Aides 0.8.6 或之后版本。工作区主机和客户端都要支持 presentation 4、已审核的 Mastodon 适配器、service v1、ecosystemServices v2 和 serviceGroups v1。未签名的本地包可用于界面和安装测试，登录必须使用获准的官方包。
+使用 Aides 0.8.6 或之后版本。工作区主机和客户端都要支持 presentation 4、已审核的 Mastodon 适配器、service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。未签名的本地包可用于界面和安装测试，登录必须使用获准的官方包。
 
 需要兼容 Mastodon 4.3 及以上版本的实例和本人账户。实例须支持[应用注册](https://docs.joinmastodon.org/methods/apps/)和 [OAuth 发现与 PKCE S256](https://docs.joinmastodon.org/methods/oauth/)。Aides 在为当前连接注册应用前，先核验实例域名与同源端点。若无法发现服务、缺少所选权限或禁止注册，请联系实例管理员。账户资格、费用、用量限制及发布规则均以实例要求为准。
 
@@ -60,7 +62,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行验证。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。本地验证这份未发布源码时，请选择同时支持 connectors 目录和 widgetPresentation v1 的工具版本，将 AIDES_COMPONENT_CLI 设为其中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。[CI 固定版本](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)尚不支持这两项更新。按[英文开发步骤](README.md#development)执行验证。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" validate

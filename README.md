@@ -15,6 +15,8 @@ Read your Mastodon timeline, manage bookmarks and review posts before publishing
 
 Save one draft of your own text on this device for this Area and account. You can restore or delete it here. Restoring fills the form without sending. A restored draft needs a fresh preview. If the keychain is locked, unlock it and check the draft before leaving this page. Saved drafts do not sync to other devices.
 
+In **Edit widgets**, choose a small, medium or large preview. The small preview shows a sample bookmark check time. The other two also show a sample draft count. The preview works offline without reading your account or drafts. Medium is the default for a new widget.
+
 Add **Mastodon bookmarks and drafts** in the same Area as the Mastodon view and use the same connection. Open the view and select **Bookmarks** to refresh. The widget shows the result and local time of the last check on this device for up to 24 hours in the current session. After a bookmark change, check again in the view. For a lock, check bookmark read permission and the selected account.
 
 Save your own draft in the editor. The count covers one saved draft on this device for that account and view. An unavailable count gives no information about whether a draft exists. To resume, open the editor on the same device and restore the draft. The widget never loads posts, shows draft text or sends anything.
@@ -38,7 +40,7 @@ If you can read bookmarks but cannot open a post, check timeline access. A remov
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation 4 and the reviewed Mastodon adapter on the workspace host and client. Both must support service v1, ecosystemServices v2 and serviceGroups v1. An unsigned local archive can test layout and installation. Connecting requires an approved official package.
+Use Aides 0.8.6 or later with presentation 4 and the reviewed Mastodon adapter on the workspace host and client. Both must support service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1. An unsigned local archive can test layout and installation. Connecting requires an approved official package.
 
 Use an account on a compatible Mastodon 4.3+ instance with [application registration](https://docs.joinmastodon.org/methods/apps/) and [OAuth discovery and PKCE S256](https://docs.joinmastodon.org/methods/oauth/). Aides checks the exact instance domain and same-origin endpoints before registering a client for the connection. If discovery, requested scopes or registration are unavailable, contact the instance administrator. Account eligibility, costs, server limits and posting policies depend on the instance.
 
@@ -60,7 +62,7 @@ To stop, disable the Area connection and remove the account in Aides. Check auth
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. For this unreleased source, set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a tools checkout that supports the connectors directory and widgetPresentation v1. Use the SDK from the same revision. The [pinned CI tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predate these formats. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" validate

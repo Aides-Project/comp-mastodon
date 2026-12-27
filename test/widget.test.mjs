@@ -8,7 +8,8 @@ import cases from './fixtures/contracts.json' with { type: 'json' }
 // even if another page has just returned a post, a preview or an account ID.
 test('The bookmark and draft fallback has no executable fields or result bindings', () => {
   assert.deepEqual(Object.keys(widget).sort(), [
-    'accessibility', 'emptyState', 'errorState', 'layout', 'presentationVersion', 'target', 'title'
+    'accessibility', 'emptyState', 'errorState', 'layout', 'presentationVersion',
+    'size', 'target', 'title', 'widgetPresentation'
   ])
   assert.equal(widget.presentationVersion, 4)
   assert.equal(widget.target, 'mastodon')
@@ -17,6 +18,26 @@ test('The bookmark and draft fallback has no executable fields or result binding
     { type: 'text', text: '@l10n:tile.bookmarks' },
     { type: 'text', text: '@l10n:tile.drafts' }
   ])
+})
+
+test('All sizes preview only a synthetic bookmark check and the single saved draft count', async () => {
+  assert.equal(widget.size, 'medium')
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  assert.deepEqual(sample.rows, ['bookmarks', 'drafts'].map(name => ({
+    title: '@l10n:widget.mastodon.sample.' + name + '.title',
+    value: '@l10n:widget.mastodon.sample.' + name + '.value'
+  })))
+  for (const lang of ['en', 'zh-Hans']) {
+    const labels = (await import('../component/locales/' + lang + '.json', { with: { type: 'json' } })).default
+    const rows = sample.rows.map(({ title, value }) => [labels[title.slice(6)], labels[value.slice(6)]])
+    assert.match(rows[0][0], lang === 'en' ? /Bookmarks/ : /收藏/)
+    assert.match(rows[0][1], /09:42/)
+    assert.match(rows[1][0], lang === 'en' ? /device/ : /本机/)
+    assert.match(rows[1][1], lang === 'en' ? /1 saved draft/ : /1 份/)
+    for (const text of rows.flat()) assert.doesNotMatch(text, /[{}$@]|https?:/)
+  }
 })
 
 test('Changing a valid View request to a Widget request denies every operation', () => {

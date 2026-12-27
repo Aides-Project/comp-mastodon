@@ -5,6 +5,27 @@
   "accessibility": "@l10n:tile.access",
   "emptyState": "@l10n:tile.empty",
   "errorState": "@l10n:tile.error",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.mastodon.sample.bookmarks.title",
+          "value": "@l10n:widget.mastodon.sample.bookmarks.value"
+        },
+        {
+          "title": "@l10n:widget.mastodon.sample.drafts.title",
+          "value": "@l10n:widget.mastodon.sample.drafts.value"
+        }
+      ]
+    }
+  },
   "layout": [
     { "type": "text", "text": "@l10n:tile.bookmarks" },
     { "type": "text", "text": "@l10n:tile.drafts" }

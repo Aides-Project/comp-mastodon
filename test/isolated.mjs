@@ -22,7 +22,7 @@ assert.equal(manifest.id, 'mastodon')
 for (const group of ['connectors','views','widgets','skills']) {
   assert.deepEqual(manifest[group]?.map(row => row.id), ['mastodon'], group)
 }
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -80,6 +80,10 @@ try {
   delete legacy.hostCapabilities.serviceGroups
   const incompatible = await call('components/manage', legacy, true)
   assert.equal((await catalog()).installations.length, 0)
+  const oldWidgetClient = structuredClone(install)
+  delete oldWidgetClient.hostCapabilities.widgetPresentation
+  const widgetIncompatible = await call('components/manage', oldWidgetClient, true)
+  assert.equal((await catalog()).installations.length, 0)
   const { installation, generation } = await call('components/manage', install)
   checkInstallation(await catalog(), hostRequirements, installation, generation)
   const membership = { area, installation, generation, workspaceID }
@@ -113,7 +117,7 @@ try {
   assert.equal(connector.kind, 'connector')
   assert.ok(!connector.connection)
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
-  const checks = { incompatible, unknown, forged, model, availability: auth.availability }
+  const checks = { incompatible, widgetIncompatible, unknown, forged, model, availability: auth.availability }
   const revoked = []
   assert.deepEqual(installed.languages, ['en','zh-Hans'])
   for (const lang of installed.languages) {
@@ -135,7 +139,11 @@ try {
     const active = await catalog()
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = { area, binding: bound.id, version: bound.version, presentationVersion: 4 }
-    assert.deepEqual((await api('page', scope)).page, page)
+    const { widgetPresentation, ...livePage } = page
+    if (kind === 'widget') {
+      assert.deepEqual(installed.widgetTemplates[entry], { size: page.size, widgetPresentation })
+    }
+    assert.deepEqual((await api('page', scope)).page, livePage)
     const denied = await api('invoke', { ...scope, operation:'home', source:'home', input:{resource},
       ...(kind === 'widget' ? {readOnly:true} : {}), requestID:randomUUID(), timeZone:'UTC', locale:'en' }, true)
     await change('remove', { binding: bound.id })
