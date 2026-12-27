@@ -40,7 +40,7 @@
 
 ## 使用条件 {#requirements}
 
-使用 Aides 0.8.6 或之后版本。工作区主机和客户端都要支持 presentation 4、已审核的 Mastodon 适配器、service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。未签名的本地包可用于界面和安装测试，登录必须使用获准的官方包。
+使用 Aides 0.8.6 或之后版本。工作区主机和客户端都要支持 presentation 4、已审核的 Mastodon 适配器、service v1、ecosystemServices v2 和 serviceGroups v1。小组件预览还需要双方支持 widgetPresentation v1。未签名的本地包可用于界面和安装测试，登录必须使用获准的官方包。
 
 需要兼容 Mastodon 4.3 及以上版本的实例和本人账户。实例须支持[应用注册](https://docs.joinmastodon.org/methods/apps/)和 [OAuth 发现与 PKCE S256](https://docs.joinmastodon.org/methods/oauth/)。Aides 在为当前连接注册应用前，先核验实例域名与同源端点。若无法发现服务、缺少所选权限或禁止注册，请联系实例管理员。账户资格、费用、用量限制及发布规则均以实例要求为准。
 
@@ -83,7 +83,7 @@ node "$AIDES_COMPONENT_CLI" inspect dist/mastodon-1.0.0.zip
 node test/isolated.mjs dist/mastodon-1.0.0.zip
 ~~~
 
-在一次性调试工作区检查中英文页面及小组件的正常、空白、出错和拒绝状态。确认未受信安装不能登录、缺失必要能力不能安装。具备获准的隔离实例和测试目录后，按[审批及恢复清单](ACCESS.md)在主机和配对端复验。测试期间不得发布组件或联系真实订阅者。
+在一次性调试工作区检查中英文页面及小组件的正常、空白、出错和拒绝状态。确认未受信安装不能登录、缺失必要服务能力不能安装。具备获准的隔离实例和测试目录后，按[审批及恢复清单](ACCESS.md)在主机和配对端复验。测试期间不得发布组件或联系真实订阅者。
 
 ## 贡献 {#contributing}
 

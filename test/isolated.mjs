@@ -80,16 +80,22 @@ try {
   delete legacy.hostCapabilities.serviceGroups
   const incompatible = await call('components/manage', legacy, true)
   assert.equal((await catalog()).installations.length, 0)
-  const oldWidgetClient = structuredClone(install)
-  delete oldWidgetClient.hostCapabilities.widgetPresentation
-  const widgetIncompatible = await call('components/manage', oldWidgetClient, true)
-  assert.equal((await catalog()).installations.length, 0)
   const { installation, generation } = await call('components/manage', install)
   checkInstallation(await catalog(), hostRequirements, installation, generation)
   const membership = { area, installation, generation, workspaceID }
   await change('join', membership)
   const entry = 'mastodon'
   const [installed] = (await catalog()).installations
+  // Widget presentation is negotiated separately from service permissions.
+  const oldCatalog = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete oldCatalog.hostCapabilities.widgetPresentation
+  const [oldItem] = (await call('components/manage', oldCatalog)).installations
+  assert.deepEqual(oldItem.hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+  assert.deepEqual(oldItem.manifest.widgets, installed.manifest.widgets)
+  assert.equal(oldItem.widgetTemplates, undefined)
+  for (const labels of Object.values(oldItem.locales)) {
+    assert.ok(!Object.keys(labels).some(key => key.startsWith('widget.mastodon.sample.')))
+  }
   const operations = ['home', 'bookmarks', 'detail', 'preview', 'bookmark', 'unbookmark', 'post']
   const purposes = installed.connectors[entry].purposeUses
   assert.deepEqual(new Set(Object.keys(purposes)), new Set(operations))
@@ -117,7 +123,7 @@ try {
   assert.equal(connector.kind, 'connector')
   assert.ok(!connector.connection)
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
-  const checks = { incompatible, widgetIncompatible, unknown, forged, model, availability: auth.availability }
+  const checks = { incompatible, legacySamplesHidden: true, unknown, forged, model, availability: auth.availability }
   const revoked = []
   assert.deepEqual(installed.languages, ['en','zh-Hans'])
   for (const lang of installed.languages) {
